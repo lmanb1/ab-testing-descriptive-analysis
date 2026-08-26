@@ -1,0 +1,78 @@
+note_content = """# A/B Test Results Analysis - Summary & Recommendation
+
+## Executive Summary
+
+This document provides a descriptive analysis of the website A/B test results. The main objective is to evaluate whether the new landing page (`treatment` group) performs better than the current landing page (`control` group) in terms of user conversion rate, while also checking data quality and consistency across the test period.
+
+---
+
+## 1. Data Cleaning & Validation
+
+- **Initial Dataset Size:** 294,478 total records across 5 columns (`user_id`, `timestamp`, `group`, `landing_page`, `converted`).
+- **Data Quality Issues Detected:** Identified **3,894 misassigned records** where the user group did not match the landing page version (`treatment` assigned to `old_page` or `control` assigned to `new_page`).
+- **Cleaned Dataset Size:** **290,584 records** retained after removing mismatched instances.
+- **Group Balance Verification:**
+  - **Control Group (`old_page`):** 145,274 users (~49.99%)
+  - **Treatment Group (`new_page`):** 145,310 users (~50.01%)
+
+**Conclusion:** The test groups are well balanced in size, with an approximately 50/50 split between control and treatment.
+
+---
+
+## 2. Conversion Rate Performance Analysis
+
+- **Control Group Conversion Rate:** **12.04%** (0.120386 | 17,489 conversions / 145,274 users)
+- **Treatment Group Conversion Rate:** **11.88%** (0.118807 | 17,264 conversions / 145,310 users)
+- **Absolute Conversion Rate Difference:** **-0.16 percentage points** (-0.001579)
+- **Relative Difference:** **-1.31%** compared with the control group.
+
+The treatment group therefore had a slightly lower observed conversion rate than the control group.
+
+---
+
+## 3. Temporal & Granular Bias Checks
+
+### Daily Conversion Trends
+
+Daily conversion rates were reviewed across the test period. The results show generally stable performance, with no major date-specific fluctuations that would change the overall comparison between the two groups.
+
+The control group generally remained slightly above the treatment group during the test period.
+
+### Hourly Conversion Rates
+
+Conversion rates were also reviewed by hour of the day. The hourly patterns do not show a clear or consistent advantage for the treatment group.
+
+---
+
+## 4. Business Impact Estimation
+
+Based on the observed conversion rates, the estimated impact for 1,000,000 users would be:
+
+- **Control Expected Conversions:** ~120,386
+- **Treatment Expected Conversions:** ~118,807
+- **Net Projected Difference:** **-1,579 conversions per 1M visitors**
+
+This means that, if the observed difference remained similar at larger scale, deploying the treatment page could result in approximately **1,579 fewer conversions per 1 million visitors** compared with the current page.
+
+---
+
+## 5. Final Business Recommendation
+
+### **RECOMMENDATION: NO-LAUNCH**
+
+1. **Do Not Deploy the New Landing Page:** The treatment page did not improve the observed conversion rate and showed a small decrease of **0.16 percentage points** compared with the control page.
+
+2. **Retain the Current Landing Page:** Based on the observed results, the existing control page should remain the primary version.
+
+3. **Future Steps:** Before making another deployment decision, investigate possible UX or usability issues in the new design and consider testing an improved version in a future experiment.
+
+### Final Conclusion
+
+The current results favor the control landing page. The treatment version produced a lower observed conversion rate (**11.88% vs. 12.04%**) and an estimated difference of approximately **1,579 conversions per 1 million users**. Therefore, the recommended business decision is to **retain the current landing page and not launch the treatment version based on these observed results**.
+"""
+
+with open("note.md", "w") as f:
+    f.write(note_content)
+
+from google.colab import files
+files.download("note.md")
